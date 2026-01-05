@@ -16,11 +16,11 @@ Procesul de construire a semnaturii implica urmatorii pasi:
 Dacă, în urma verificării, semnătura unui student este identică cu semnătura deja asociată unui alt student, submit-ul este considerat plagiat, iar scorul final al examenului devine `0` pentru studentul respectiv, indiferent de punctajul obținut la celelalte tipuri de întrebări.
 ## Modificari necesare
 Pentru a integra această funcționalitate, ar fi necesare:
-### Clasa - `AntiPlagiarismChecker`
--construieste semnătura răspunsurilor libere
--verifica existenta plagiatului
+### Clasa - AntiPlagiarismChecker
+- construieste semnătura răspunsurilor libere
+- verifica existenta plagiatului
 - înregistrarea semnăturile pentru submit-urile viitoare
-### Metode adiționale in clasa `Exam`
+### Metode adiționale in clasa Exam
 Metode noi care să gestioneze logica de anti-plagiat:
 - `shouldCheckAntiPlagiarism()` – verifica dacă este trecut pragul de 50%
 - `applyAntiPlagiarismRule()` – aplica penalizarea în cazul detectării plagiatului
