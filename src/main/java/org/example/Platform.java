@@ -7,11 +7,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class Platform {
-    // Harta pentru a stoca examenele disponibile pe platformă
+    // Harta pentru a stoca examenele disponibile pe platforma
     // cheia este un String (numele examenului), iar valoarea este un obiect Exam
     Map<String, Exam> examene = new HashMap<>();
 
-    // Harta pentru a stoca studenții înregistrați pe platformă
+    // Harta pentru a stoca studentii inregistrati pe platforma
     // cheia este un String (numele studentului), iar valoarea este un obiect Student
     Map <String, Student> studenti = new HashMap<>();
 
@@ -21,12 +21,12 @@ public class Platform {
 
     public Platform(Path testDir, PrintWriter consoleOut) {
         this.testDir = testDir;// directorul de test
-        this.consoleOut = consoleOut;// PrintWriter pentru ieșirea pe consolă
+        this.consoleOut = consoleOut;// PrintWriter pentru iesirea pe consola
     }
-    // Metodă pentru a crea calea completă pentru fișierul de ieșire
+    // Metoda pentru a crea calea completa pentru fisierul de iesire
     private String createPath(String prefix, String examName, LocalDateTime ts) {
         String fileName = prefix + "_" + examName + "_" + ts.format(format) + ".out";
-        return testDir.resolve(fileName).toString(); // creează calea completă pentru fișierul de ieșire
+        return testDir.resolve(fileName).toString(); // creeaza calea completa pentru fisierul de iesire
     }
 
     public void createExam(String numeExamen, LocalDateTime dataInceputExamen, LocalDateTime dataFinalExamen) {
@@ -57,7 +57,7 @@ public class Platform {
     public void listQuestionsHistory(LocalDateTime ts, String numeExamen) throws FileNotFoundException {
         Exam examen = examene.get(numeExamen);
         String out = createPath("questions_history", numeExamen, ts);
-        PrintWriter pw = new PrintWriter(out); //cream PrintWriter pentru fișierul de ieșire la calea specificată de out
+        PrintWriter pw = new PrintWriter(out); //cream PrintWriter pentru fisierul de iesire la calea specificata de out
         for (Question q : examen.afisareIntrebari) {
                 pw.println(q.getDataAdaugarii().format(format) + " | " + q.getIntrebare() + " | " + q.getRaspunsCorect() + " | " +
                         q.getDificultate() + " | " + String.format(Locale.US, "%.1f", q.getPunctajMaximIntrebare()) + " | " + q.getAutor());
@@ -69,7 +69,7 @@ public class Platform {
         Exam examen = examene.get(numeExamen);
         String out = createPath("print_exam", numeExamen, ts);
 
-        PrintWriter pw = new PrintWriter(out); //cream PrintWriter pentru fișierul de ieșire la calea specificată de out
+        PrintWriter pw = new PrintWriter(out); //cream PrintWriter pentru fisierul de iesire la calea specificata de out
             for (Question q : examen.vizualizareExamen) {
                 pw.println (q.getPunctajMaximIntrebare() + " | " + q.getIntrebare() + " | " + q.getDificultate() + " | " + q.getRaspunsCorect());
             }
@@ -97,15 +97,15 @@ public class Platform {
         for( Question q : examen.vizualizareExamen) {
             if (raspunsuri.get(i) == null)
                 break;
-            String raspuns = raspunsuri.get(i++).trim();// preluam răspunsul studentului pentru întrebarea curentă și eliminăm spațiile, daca sunt
+            String raspuns = raspunsuri.get(i++).trim();// preluam raspunsul studentului pentru intrebarea curenta si eliminam spatiile, daca sunt
             if (q instanceof MultipleChoiceQuestion) {
                 raspuns = raspuns.toUpperCase();
                 ResponseOption option = ResponseOption.valueOf(raspuns);
-                Correctness corectitudine = q.checkAnswer(option); // folosim metoda checkAnswer din Question pentru a verifica corectitudinea răspunsului
-                punctajObtinut += q.grade(corectitudine) * q.getPunctajMaximIntrebare(); // folosim metoda grade din Gradable pentru a calcula punctajul obținut pe întrebare
+                Correctness corectitudine = q.checkAnswer(option); // folosim metoda checkAnswer din Question pentru a verifica corectitudinea raspunsului
+                punctajObtinut += q.grade(corectitudine) * q.getPunctajMaximIntrebare(); // folosim metoda grade din Gradable pentru a calcula punctajul obtinut pe intrebare
             } else {
-                Correctness corectitudine = q.checkAnswer(raspuns); // folosim metoda checkAnswer din Question pentru a verifica corectitudinea răspunsului
-                punctajObtinut += q.grade(corectitudine) * q.getPunctajMaximIntrebare(); // folosim metoda grade din Gradable pentru a calcula punctajul obținut pe întrebare
+                Correctness corectitudine = q.checkAnswer(raspuns); // folosim metoda checkAnswer din Question pentru a verifica corectitudinea raspunsului
+                punctajObtinut += q.grade(corectitudine) * q.getPunctajMaximIntrebare(); // folosim metoda grade din Gradable pentru a calcula punctajul obtinut pe intrebare
             }
         }
         examen.adaugareRezultatStudent(studentName, punctajObtinut);
@@ -122,8 +122,8 @@ public class Platform {
     public void generateReport(LocalDateTime ts, String examName){
         Exam examen = examene.get(examName);
         if (examen == null) return;
-        String out = createPath("exam_report", examName, ts);// creează calea completă pentru fișierul de ieșire
-        examen.generareRaportNote(out); // generează raportul notelor pentru examenul specificat folosind metoda generareRaportNote din clasa Exam
+        String out = createPath("exam_report", examName, ts);// creeaza calea completa pentru fisierul de iesire
+        examen.generareRaportNote(out); // genereaza raportul notelor pentru examenul specificat folosind metoda generareRaportNote din clasa Exam
     }
 
 }

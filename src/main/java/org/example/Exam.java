@@ -35,9 +35,9 @@ public class Exam {
         this.dataFinalExamen = dataFinalExamen;
     }
 
-    //colecții pentru stocarea întrebărilor la afisare
+    //colectii pentru stocarea intrebarilor la afisare
     Set<Question> afisareIntrebari = new TreeSet<>(new AfisareIntrebari());
-    //colecție pentru stocarea întrebărilor la vizualizare examen
+    //colectie pentru stocarea intrebarilor la vizualizare examen
     Set<Question> vizualizareExamen = new TreeSet<>(new VizualizareExamen());
 
     public void adaugareIntrebare(Question intrebare) {
@@ -55,28 +55,28 @@ public class Exam {
         }
     }
 
-    //colecție pentru stocarea rezultatelor studenților
+    //colectie pentru stocarea rezultatelor studentilor
     Map<String, Double> rezultateStudenti = new HashMap<>();
-    //colecție pentru stocarea notelor studenților într-un set ordonat
+    //colectie pentru stocarea notelor studentilor intr-un set ordonat
     Set<NoteStudenti> noteStudenti = new TreeSet<>(new ComparatorNoteStudenti());
 
-    //metoda pentru adăugarea rezultatului unui student la examen
-    public void adaugareRezultatStudent(String numeStudent, double punctajObținut) {
-        Double punctajExistent = rezultateStudenti.get(numeStudent);//verificare dacă studentul are deja un punctaj înregistrat
-        if(punctajExistent != null) {//dacă există un punctaj existent, îl eliminăm din setul ordonat
-            NoteStudenti student = new NoteStudenti(numeStudent, punctajExistent);//creare obiect NoteStudenti pentru a-l căuta în set
-            if(student.getPunctajObținut() != punctajObținut) {//verificare dacă punctajul s-a schimbat
+    //metoda pentru adaugarea rezultatului unui student la examen
+    public void adaugareRezultatStudent(String numeStudent, double punctajObtinut) {
+        Double punctajExistent = rezultateStudenti.get(numeStudent);//verificare daca studentul are deja un punctaj inregistrat
+        if(punctajExistent != null) {//daca exista un punctaj existent, il eliminam din setul ordonat
+            NoteStudenti student = new NoteStudenti(numeStudent, punctajExistent);//creare obiect NoteStudenti pentru a-l cauta in set
+            if(student.getPunctajObtinut() != punctajObtinut) {//verificare daca punctajul s-a schimbat
                 noteStudenti.remove(student);//eliminare vechiul punctaj din set
             }
         }
-        rezultateStudenti.put(numeStudent, punctajObținut);//actualizare punctaj în map
-        noteStudenti.add(new NoteStudenti(numeStudent, punctajObținut));//adaugare pereche nota-student in setul ordonat
+        rezultateStudenti.put(numeStudent, punctajObtinut);//actualizare punctaj in map
+        noteStudenti.add(new NoteStudenti(numeStudent, punctajObtinut));//adaugare pereche nota-student in setul ordonat
     }
     public void generareRaportNote(String numeFisier) {
-        //generare raport note într-un fișier text
+        //generare raport note intr-un fisier text
         try (PrintWriter pw = new PrintWriter(numeFisier)) {
             for (NoteStudenti ns : noteStudenti) {
-                pw.println(ns.getNumeStudent() + " | " + String.format("%.2f", ns.getPunctajObținut()));
+                pw.println(ns.getNumeStudent() + " | " + String.format("%.2f", ns.getPunctajObtinut()));
             }
         }
         catch (FileNotFoundException e) {
