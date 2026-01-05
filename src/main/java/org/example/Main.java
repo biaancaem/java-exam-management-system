@@ -10,7 +10,12 @@ import java.util.*;
 public class Main {
 
     public static void main(String[] args) {
-        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy-HH-mm"); // Format pentru data și ora
+        if (args == null || args.length == 0) {
+            System.err.println("Trebuie rulat cu argument: numele folderului de test");
+            return;
+        }
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy-HH-mm");
+// Format pentru data si ora
         String testFolder = args[0].trim(); // Numele folderului de test
         File testDir = new File("src/main/resources/" + testFolder);// Directorul de test
         File inputFile = new File(testDir, "input.in"); // cream calea pentru fișierul de intrare
