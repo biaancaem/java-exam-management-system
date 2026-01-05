@@ -40,6 +40,11 @@ public class Exam {
     //colectie pentru stocarea intrebarilor la vizualizare examen
     Set<Question> vizualizareExamen = new TreeSet<>(new VizualizareExamen());
 
+    //colectie pentru stocarea rezultatelor studentilor
+    Map<String, Double> rezultateStudenti = new HashMap<>();
+    //colectie pentru stocarea notelor studentilor intr-un set ordonat
+    Set<NoteStudenti> noteStudenti = new TreeSet<>(new ComparatorNoteStudenti());
+
     public void adaugareIntrebare(Question intrebare) {
         afisareIntrebari.add(intrebare);
         vizualizareExamen.add(intrebare);
@@ -54,11 +59,6 @@ public class Exam {
             System.out.println(intrebare.getIntrebare());
         }
     }
-
-    //colectie pentru stocarea rezultatelor studentilor
-    Map<String, Double> rezultateStudenti = new HashMap<>();
-    //colectie pentru stocarea notelor studentilor intr-un set ordonat
-    Set<NoteStudenti> noteStudenti = new TreeSet<>(new ComparatorNoteStudenti());
 
     //metoda pentru adaugarea rezultatului unui student la examen
     public void adaugareRezultatStudent(String numeStudent, double punctajObtinut) {
