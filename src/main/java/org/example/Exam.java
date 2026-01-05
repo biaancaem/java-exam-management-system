@@ -40,10 +40,8 @@ public class Exam {
     //colectie pentru stocarea intrebarilor la vizualizare examen
     Set<Question> vizualizareExamen = new TreeSet<>(new VizualizareExamen());
 
-    //colectie pentru stocarea rezultatelor studentilor
-    Map<String, Double> rezultateStudenti = new HashMap<>();
-    //colectie pentru stocarea notelor studentilor intr-un set ordonat
-    Set<NoteStudenti> noteStudenti = new TreeSet<>(new ComparatorNoteStudenti());
+    //colectie pentru stocarea rezultatelor studentilor in ordinea alfabetica dupa nume
+    Map<String, Double> rezultateStudenti = new TreeMap<>();
 
     public void adaugareIntrebare(Question intrebare) {
         afisareIntrebari.add(intrebare);
@@ -62,26 +60,17 @@ public class Exam {
 
     //metoda pentru adaugarea rezultatului unui student la examen
     public void adaugareRezultatStudent(String numeStudent, double punctajObtinut) {
-        Double punctajExistent = rezultateStudenti.get(numeStudent);//verificare daca studentul are deja un punctaj inregistrat
-        if(punctajExistent != null) {//daca exista un punctaj existent, il eliminam din setul ordonat
-            NoteStudenti student = new NoteStudenti(numeStudent, punctajExistent);//creare obiect NoteStudenti pentru a-l cauta in set
-            if(student.getPunctajObtinut() != punctajObtinut) {//verificare daca punctajul s-a schimbat
-                noteStudenti.remove(student);//eliminare vechiul punctaj din set
-            }
-        }
         rezultateStudenti.put(numeStudent, punctajObtinut);//actualizare punctaj in map
-        noteStudenti.add(new NoteStudenti(numeStudent, punctajObtinut));//adaugare pereche nota-student in setul ordonat
     }
-    public void generareRaportNote(String numeFisier) {
+    public void generareRaportNote(String numeFisier) throws FileNotFoundException {
         //generare raport note intr-un fisier text
-        try (PrintWriter pw = new PrintWriter(numeFisier)) {
-            for (NoteStudenti ns : noteStudenti) {
-                pw.println(ns.getNumeStudent() + " | " + String.format("%.2f", ns.getPunctajObtinut()));
+        PrintWriter pw = new PrintWriter(numeFisier);//cream PrintWriter pentru fisierul de iesire la calea specificata de out
+            for (Map.Entry<String, Double> entry : rezultateStudenti.entrySet()) {
+                String numeStudent = entry.getKey();
+                Double punctaj = entry.getValue();
+                pw.println(numeStudent + " | " + String.format("%.2f", punctaj));
             }
-        }
-        catch (FileNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+        pw.close();
     }
 
 }

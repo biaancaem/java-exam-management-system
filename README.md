@@ -39,29 +39,17 @@ Ordinea este stabilita prin intermediul clasei `VizualizareExamen` care implemen
 Motivația utilizării unui TreeSet în acest caz este eliminarea necesitătii de a sorta explicit întrebările la fiecare apel al comenzii print_exam. Deoarece intrebările pot fi adăugate în mod repetat pe parcursul execuției, iar afisarile pot avea loc de mai multe ori, menținerea automată a ordinii la inserare oferă o solutie eficientă, avand o complexitate de O(log n) pentru inserare și O(n) pentru afișare.
 
 
-### Colectiii din clasa `Exam` utilizate pentru gestionarea rezultatelor studentilor
+### Colectie din clasa `Exam` utilizate pentru gestionarea rezultatelor studentilor
+#### `Map<String, Double> rezultateStudenti = new TreeMap<>();`
 
-În cadrul clasei Exam am utilizat pentru gestionarea rezultatelor obținute de studenți am folosit doua colectii diferite, fiecare avand un rol specific in cadrul platformei de examinare.
+Această colecție este utilizată pentru a stoca punctajulele obtinute de stundenti la un anumit examen. Cheia din map este numele studentului, iar valoarea asociată este punctajul obținut de acesta la examenul respectiv.
+Map-ul este folosit în special în cadrul metodei adaugareRezultatStudent, si in comanda generate_report pentru a genera rapoarte cu punctajele studentilor.
+Am ales sa folosesc un TreeMap pentru ca acesta pastreaza cheile sortate în ordine alfabetică. Astfel, rezultatele studenților sunt menținute permanent ordonate după nume, fără a fi necesară o sortare suplimentară în momentul generării raportului.
+Complexitatea operațiilor de inserare și căutare este O(log n).
 
-#### `Map<String, Double> rezultateStudenti = new HashMap<>();`
-
-Această colecție este utilizată pentru a stoca scorul curent al fiecărui student. Cheia din map este numele studentului, iar valoarea asociată este punctajul obținut de acesta la examenul respectiv.
-Map-ul este folosit în special în cadrul metodei adaugareRezultatStudent, unde este necesar să se verifice rapid dacă un student a mai avut sau nu un rezultat înregistrat anterior.
-Am utilizat un HashMap pentru ca operatiile de acces si actualizare sa fie mai eficiente. Deoarece metoda submit_exam poate fi apelată de mai multe ori și poate suprascrie rezultatele anterioare ale unui student, este esențial ca actualizarea punctajului să se realizeze rapid. Astfel, operațiile de căutare și inserare în această colecție au o complexitate medie de O(1).
-
-#### `Set<NoteStudenti> noteStudenti = new TreeSet<>(new ComparatorNoteStudenti());`
-
-Desi punctajele studenților sunt stocate deja într-un HashMap, această structură de date nu permite ordonarea elementelor dupa valoare (adica dupa puncajul obtinut de student), necesara pentru generarea raportului de note.
-Din acest motiv, am utilizat un `TreeSet<NoteStudenti>`, care permite menținerea elementelor într-o ordine stabilită prin intermediul unui comparator.
-Astfel, Map-ul rezultateStudenti este utilizat exclusiv pentru acces rapid și actualizarea eficientă a punctajelor, în timp ce TreeSet-ul noteStudenti este responsabil de afișarea ordonată a rezultatelor, toate efectuandu-se intru-un mod eficient.
-# Clasa `NoteStudenti` si Comparatorul `ComparatorNoteStudenti`
-Este utilizată ca structură de date auxiliara pentru stocarea si ordonarea notelor studentilor. Aceasta contine numele studentului și punctajul obtinut.
-Clasa `ComparatorNoteStudenti` definește regula de ordonare pentru obiectele de tip NoteStudenti, comparându-le alfabetic după numele studentului. Acest comparator este utilizat de TreeSet pentru a menține permanent ordinea dorită în cadrul raportului de note.
-
-### Clasa Student, colectie folosita pentru gestionarea notelor pe examene
-
+### Colectie folosita in clasa `Student`, pentru gestionarea notelor pe examene
 #### `Map<String, Double> noteStudent = new HashMap<>();`
-În clasa Student am folosit un HashMap pentru a stoca notele obținute de student la fiecare examen. Cheia este numele examenului, iar valoarea este punctajul. Această structură este potrivită deoarece, pentru un student dat, trebuie să pot obține rapid nota la un anumit examen atunci când se execută comanda `show_student_score` si sa pot actualiza si adauga rapid nota la executarea comenzii `ubmit_exam`.
+În clasa Student am folosit un HashMap pentru a stoca notele obținute de student la fiecare examen. Cheia este numele examenului, iar valoarea este punctajul. Această structură este potrivită deoarece, pentru un student dat, trebuie să pot obține rapid nota la un anumit examen atunci când se execută comanda `show_student_score` si sa pot actualiza si adauga rapid nota la executarea comenzii `submit_exam`.
 Prin folosirea unui HashMap, aceste operații se pot realiza în timp constant amortizat, fără a fi nevoie de parcurgerea unei colecții sau de sortare, complexitatea fiind O(1) pentru inserare, căutare și actualizare.
 
 

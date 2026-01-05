@@ -119,7 +119,7 @@ public class Platform {
         consoleOut.println(timestamp.format(format) + " | The score of " + numeStudent + " for exam " + numeExamen + " is " + String.format("%.2f", nota));
     }
 
-    public void generateReport(LocalDateTime ts, String examName){
+    public void generateReport(LocalDateTime ts, String examName) throws FileNotFoundException {
         Exam examen = examene.get(examName);
         if (examen == null) return;
         String out = createPath("exam_report", examName, ts);// creeaza calea completa pentru fisierul de iesire
